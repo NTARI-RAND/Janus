@@ -1,13 +1,55 @@
-"""Exercise invariant lookup through the conformance suite CLI."""
+"""Test invariant lookup and document anchor checks."""
 
+from importlib.util import module_from_spec, spec_from_file_location
 from pathlib import Path
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
 
 SUITE = Path(__file__).with_name("jfa-conformance-suite.py")
+
+
+class RegistryAnchorTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        spec = spec_from_file_location("jfa_conformance", SUITE)
+        cls.suite = module_from_spec(spec)
+        spec.loader.exec_module(cls.suite)
+        cls.document = SUITE.with_name("janus-facing-architecture.md").read_text(
+            encoding="utf-8"
+        )
+
+    def setUp(self):
+        self.by_key = self.suite.key_sections(self.suite.parse_document(self.document))
+
+    def test_normalizes_each_referenced_section_once(self):
+        referenced = {entry.section for entry in self.suite.REGISTRY}
+        with patch.object(self.suite, "normalize", wraps=self.suite.normalize) as normalize:
+            result = self.suite.check_registry_anchors(self.by_key)
+
+        self.assertTrue(result.ok, result.detail)
+        self.assertCountEqual(
+            [call.args[0] for call in normalize.call_args_list],
+            [self.by_key[key]["text"] for key in referenced],
+        )
+
+    def test_reports_missing_sections_and_anchors_in_registry_order(self):
+        self.assertTrue(self.suite.check_registry_anchors(self.by_key).ok)
+        del self.by_key["intro"]
+        self.by_key["governance"]["text"] = ""
+
+        result = self.suite.check_registry_anchors(self.by_key)
+
+        self.assertFalse(result.ok)
+        self.assertEqual(
+            result.detail,
+            "INTRO-janus: section 'intro' not found; "
+            "INTRO-endogenous: section 'intro' not found; "
+            "GOV-prosumer-membership: anchor absent from section 'governance'",
+        )
 
 
 class InvariantLookupTests(unittest.TestCase):

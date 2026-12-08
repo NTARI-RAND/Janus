@@ -352,11 +352,15 @@ def check_lines(by_key):
 
 def check_registry_anchors(by_key):
     problems = []
+    normalized_sections = {}
     for inv in REGISTRY:
         sec = by_key.get(inv.section)
         if sec is None:
             problems.append("%s: section '%s' not found" % (inv.id, inv.section))
-        elif inv.anchor not in normalize(sec["text"]):
+            continue
+        if inv.section not in normalized_sections:
+            normalized_sections[inv.section] = normalize(sec["text"])
+        if inv.anchor not in normalized_sections[inv.section]:
             problems.append("%s: anchor absent from section '%s'" % (inv.id, inv.section))
     return Result("D4 registered anchors present in their sections", not problems,
                   "; ".join(problems) if problems
