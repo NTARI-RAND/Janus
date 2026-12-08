@@ -230,9 +230,9 @@ class Result:
 
 
 def parse_document(doc):
-    """Split at level-two headings and collect each section's level-three titles.
+    """Split at level-two headings and collect each section's tiers and line numbers.
 
-    Fenced code stays in the section text but contributes no headings.
+    Fenced code stays in the section text but contributes no headings or line numbers.
     """
     atx_heading = re.compile(r"^ {0,3}(#{1,6})(?:[ \t]+(.*)|$)")
     setext_underline = re.compile(r"^ {0,3}(-+|=+)[ \t]*$")
@@ -241,6 +241,7 @@ def parse_document(doc):
         r"^(?: {0,3}\t| {4}| {0,3}(?:>|<|(?:[-+*]|\d+[.)])(?:[ \t]|$)"
         r"|(?:-[ \t]*){3,}$|(?:\*[ \t]*){3,}$|(?:_[ \t]*){3,}$))"
     )
+    numbered_line = re.compile(r"^(\d+)\.(?:\s|$)")
     sections = []
     section = None
     paragraph = []
@@ -277,11 +278,14 @@ def parse_document(doc):
             paragraph.append(line.strip())
 
         if level == 2:
-            section = {"title": title, "text": [], "subs": []}
+            section = {"title": title, "text": [], "subs": [], "line_numbers": []}
             sections.append(section)
         elif section is not None:
             if level == 3:
                 section["subs"].append(title)
+            number = numbered_line.match(line)
+            if number:
+                section["line_numbers"].append(number[1])
             section["text"].append(line + "\n")
 
     for section in sections:
@@ -340,7 +344,7 @@ def check_lines(by_key):
     sec = by_key.get("lines")
     if sec is None:
         return Result("D3 the twelve lines intact", False, "lines section absent")
-    numbers = [int(m) for m in re.findall(r"^(\d+)\.\s", sec["text"], re.M)]
+    numbers = [int(number) for number in sec["line_numbers"]]
     ok = numbers == list(range(1, LINE_COUNT + 1))
     return Result("D3 the twelve lines intact", ok,
                   "" if ok else "found numbered lines %s" % numbers)

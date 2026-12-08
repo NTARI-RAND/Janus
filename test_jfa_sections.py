@@ -1,6 +1,7 @@
-"""Regression tests for required headings in the JFA conformance CLI."""
+"""Regression tests for document structure in the JFA conformance CLI."""
 
 from pathlib import Path
+import re
 from shutil import copyfile
 import subprocess
 import sys
@@ -78,6 +79,34 @@ class RequiredSectionTests(unittest.TestCase):
                 self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
                 self.assertIn("[PASS] D1 ", result.stdout)
                 self.assertIn("[PASS] D2 ", result.stdout)
+
+    def test_numbered_examples_do_not_count_as_binding_lines(self):
+        for opener, shorter, closer in (
+            ("````markdown", "```", "````"),
+            ("~~~~markdown", "~~~", "~~~~"),
+        ):
+            with self.subTest(opener=opener):
+                example = (
+                    f"\n{opener}\n1. Example only\n{shorter}\n"
+                    f"2. Still an example\n{closer}\n"
+                )
+                document = DOCUMENT.replace("\n## References\n",
+                                            example + "\n## References\n", 1)
+                result = self.run_suite(document)
+                self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+                self.assertIn("[PASS] D3 ", result.stdout)
+
+    def test_fenced_number_cannot_replace_the_twelfth_binding_line(self):
+        without_twelfth = re.sub(r"(?m)^12\. .+\n(?=\n## References\n)",
+                                 "", DOCUMENT, count=1)
+        for fence in ("```", "~~~"):
+            with self.subTest(fence=fence):
+                example = f"\n{fence}text\n12. Example only\n{fence}\n"
+                document = without_twelfth.replace("\n## References\n",
+                                                   example + "\n## References\n", 1)
+                result = self.run_suite(document)
+                self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+                self.assertRegex(result.stdout, r"(?m)^\[FAIL\] D3 ")
 
     def test_missing_and_reordered_required_headings_still_fail(self):
         without_intro = DOCUMENT.replace("## Introduction\n", "## Supplement\n", 1)

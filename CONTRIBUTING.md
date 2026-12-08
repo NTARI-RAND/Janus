@@ -134,7 +134,8 @@ Edits to the document fail the suite if they:
   exactly Protocol Tier, Orchestrator Tier and Frontend Tier, in that order.
   Put new prose in the body of an existing tier. Headings inside fenced code
   examples do not count as sections or tiers.
-- leave *The Lines That Cannot Be Crossed* with any count but twelve.
+- leave *The Lines That Cannot Be Crossed* with any count but twelve. Numbered
+  lines inside fenced code examples do not count.
 - remove or reword a registered anchor phrase. Twenty-five invariants are
   anchored to the sections that carry them; run `--list` to see them, and
   prefer appending to rewriting.
