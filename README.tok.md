@@ -120,9 +120,11 @@ li lon poki lipu pi kulupu NTARI. ona li lon ala poki ni lon tenpo ni.
 
 ## nasin pi ken kepeken
 
-nasin tu pi ken kepeken li lon. anpa pi lipu suli li toki e ni:
+nasin wan taso pi ken kepeken li lon. lipu suli li toki e ni:
 
 | ijo | nasin pi ken kepeken |
 |---|---|
-| lipu nasin (specification) — lipu suli, lipu ona pi toki ante, en lipu lawa pi tenpo pini | [CC BY-SA 4.0](LICENSE-SPEC) |
-| ilo (software) — ilo pi lukin sama | [AGPL-3.0](LICENSE) |
+| lipu nasin (specification) — lipu suli, lipu ona pi toki ante, en lipu lawa pi tenpo pini | [AGPL-3.0-only](LICENSE) |
+| ilo (software) — ilo pi lukin sama | [AGPL-3.0-only](LICENSE) |
+
+lipu nasin pi tenpo pini (versions up to commit [`4fc77a0`](https://github.com/NTARI-RAND/Janus/tree/4fc77a0)) li lon anpa nasin [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). ona li awen lon anpa nasin ni.

@@ -129,4 +129,4 @@ Network Theory Applied Research Institute. (2025b، يونيو). *The material c
 
 *Network Theory Applied Research Institute, Inc. — 501(c)(3) — EIN 92-3047136 — info@ntari.org*
 
-*المواصفة: CC BY-SA 4.0*
+*المواصفة: AGPL-3.0-only*

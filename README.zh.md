@@ -89,9 +89,11 @@ python jfa-conformance-suite.py --project PATH  # check a repo's open-questions 
 
 ## 许可证
 
-如文件本身的页脚所述，采用两种许可证：
+如文件本身的许可证段落所述，采用一种许可证：
 
 | 内容 | 许可证 |
 |---|---|
-| 规范——正式文件、其译本以及先前文本 | [CC BY-SA 4.0](LICENSE-SPEC) |
-| 软件——符合性测试套件 | [AGPL-3.0](LICENSE) |
+| 规范——正式文件、其译本以及先前文本 | [AGPL-3.0-only](LICENSE) |
+| 软件——符合性测试套件 | [AGPL-3.0-only](LICENSE) |
+
+本仓库截至提交 [`4fc77a0`](https://github.com/NTARI-RAND/Janus/tree/4fc77a0) 的版本以 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 发布规范，规范在该许可证下也继续可用。

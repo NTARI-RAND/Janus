@@ -113,9 +113,11 @@ ne figurent pas encore dans ce dépôt.
 
 ## Licence
 
-Deux licences, comme l'indique le pied de page du document lui-même :
+Une seule licence, comme l'indique le paragraphe de licence du document lui-même :
 
 | Quoi | Licence |
 |---|---|
-| La spécification — le document officiel, ses traductions et les instruments antérieurs | [CC BY-SA 4.0](LICENSE-SPEC) |
-| Le logiciel — la suite de conformité | [AGPL-3.0](LICENSE) |
+| La spécification — le document officiel, ses traductions et les instruments antérieurs | [AGPL-3.0-only](LICENSE) |
+| Le logiciel — la suite de conformité | [AGPL-3.0-only](LICENSE) |
+
+Les versions de ce dépôt jusqu'au commit [`4fc77a0`](https://github.com/NTARI-RAND/Janus/tree/4fc77a0) ont publié la spécification sous [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), et elle reste aussi disponible sous cette licence.
