@@ -128,17 +128,22 @@ regression tests.
 
 Edits to the document fail the suite if they:
 
-- drop, repeat or reorder the nine required level-two sections. Additional
-  level-two sections are fine. Use `##` or underline the title with hyphens.
-- add a `###` heading inside one of the five layer sections. Each must carry
-  exactly Protocol Tier, Orchestrator Tier and Frontend Tier, in that order.
-  Put new prose in the body of an existing tier. Headings inside fenced code
-  examples do not count as sections or tiers.
+- drop, repeat, move or reorder one of the twelve required sections: the
+  level-two sections Introduction, The Standard and References, and, directly
+  inside The Standard, License, Terms, The Lines That Cannot Be Crossed,
+  Functional layers and the five layers. Additional sections are fine, such as
+  the worked example. Use `##` or underline the title with hyphens for a
+  level-two section, and `###` for a section inside The Standard.
+- add a `####` heading directly inside one of the five layer sections. Each
+  must carry exactly Protocol Tier, Orchestration Tier and Frontend Tier, in
+  that order. Put new prose in the body of an existing tier. Headings inside
+  fenced code examples do not count as sections or tiers.
 - leave *The Lines That Cannot Be Crossed* with any count but twelve. Numbered
   lines inside fenced code examples do not count.
-- remove or reword a registered anchor phrase. Twenty-five invariants are
+- remove or reword a registered anchor phrase. Twenty-three invariants are
   anchored to the sections that carry them; run `--list` to see them, and
   prefer appending to rewriting.
+- drop the AGPL-3.0-only statement, or state CC BY-SA.
 - name a product. The document is product-agnostic.
 - introduce an email address other than the organizational footer's.
 
