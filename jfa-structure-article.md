@@ -78,7 +78,7 @@ A build that violates any of these is not a different JFA stack. It is different
 
 The architecture's openness is not left as a promise. The official document ships beside an executable conformance suite that verifies the document itself — its twelve required sections, the three tiers in every layer, the twelve lines, and the presence of every registered invariant in the exact section that carries it. The suite maintains a registry of twenty-three invariants; twenty-one can only be enforced by tests living beside running code or a governance instrument, and the suite confirms this, labeling them unbound rather than pretending to check them. It also checks that retired concepts stay retired. A claim of conformance without tests citing the registry IDs is named what it is: self-attested.
 
-The software stack is licensed under the GNU Affero General Public License; the specification under Creative Commons Attribution–ShareAlike. Both are copyleft: anyone may build new frontends, federations, protocols and architectures from them, and what they build stays open. 
+The software stack and the specification are both licensed under the GNU Affero General Public License, version 3 only (AGPL-3.0-only). The license is copyleft: anyone may build new frontends, federations, protocols and architectures from them, and what they build stays open. 
 
 ## Sources
 

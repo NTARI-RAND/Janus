@@ -105,9 +105,11 @@ da NTARI e ainda não estão neste repositório.
 
 ## Licença
 
-Duas licenças, conforme declara o próprio rodapé do documento:
+Uma única licença, conforme declara o próprio parágrafo de licença do documento:
 
 | O quê | Licença |
 |---|---|
-| A especificação — o documento oficial, suas traduções e os instrumentos anteriores | [CC BY-SA 4.0](LICENSE-SPEC) |
-| O software — a suíte de conformidade | [AGPL-3.0](LICENSE) |
+| A especificação — o documento oficial, suas traduções e os instrumentos anteriores | [AGPL-3.0-only](LICENSE) |
+| O software — a suíte de conformidade | [AGPL-3.0-only](LICENSE) |
+
+As versões deste repositório até o commit [`4fc77a0`](https://github.com/NTARI-RAND/Janus/tree/4fc77a0) publicaram a especificação sob [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), e ela continua disponível também sob essa licença.

@@ -128,4 +128,4 @@ Network Theory Applied Research Institute. (2025b, जून). *The material cul
 
 *Network Theory Applied Research Institute, Inc. — 501(c)(3) — EIN 92-3047136 — info@ntari.org*
 
-*विनिर्देश: CC BY-SA 4.0*
+*विनिर्देश: AGPL-3.0-only*

@@ -114,9 +114,11 @@ in this repository yet.
 
 ## License
 
-Two licenses, as the document's own footer states:
+One license, as the document's License paragraph states:
 
 | What | License |
 |---|---|
-| The specification — the official document, its translations, and the prior instruments | [CC BY-SA 4.0](LICENSE-SPEC) |
-| The software — the conformance suite | [AGPL-3.0](LICENSE) |
+| The specification — the official document, its translations, and the prior instruments | [AGPL-3.0-only](LICENSE) |
+| The software — the conformance suite | [AGPL-3.0-only](LICENSE) |
+
+Versions of this repository up to commit [`4fc77a0`](https://github.com/NTARI-RAND/Janus/tree/4fc77a0) published the specification under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), and it stays available under that license as well.

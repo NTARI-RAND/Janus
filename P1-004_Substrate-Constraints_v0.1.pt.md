@@ -129,4 +129,4 @@ Network Theory Applied Research Institute. (2025b, junho). *The material culture
 
 *Network Theory Applied Research Institute, Inc. — 501(c)(3) — EIN 92-3047136 — info@ntari.org*
 
-*Especificação: CC BY-SA 4.0*
+*Especificação: AGPL-3.0-only*
