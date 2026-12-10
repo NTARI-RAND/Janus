@@ -5,8 +5,10 @@
 
 # 双面架构（Janus Facing Architecture）
 
+**正式文件（英文）：[janus-facing-architecture.md](janus-facing-architecture.md)——创始理事会于 2026-12-10 批准的文本。** 本语言的文件译本依据 2026-09-08 的英文文本。
+
 双面架构（JFA）的正式文件，由 Network Theory Applied Research Institute, Inc.（NTARI）
-依据[其章程](https://github.com/NTARI-RAND/bylaws) §1.4(a) 托管。
+依据[其章程](https://github.com/NTARI-RAND/bylaws) §1.6(a) 托管。
 
 JFA 使社区得以应对产消一体（prosumership）的经济现实，并提供一条从外生的法定货币
 通往内生的互助信用的路径。它由五个功能层组成——基质层（Substrate）、记录层（Record）、
@@ -84,7 +86,7 @@ python jfa-conformance-suite.py --project PATH  # check a repo's open-questions 
 
 ## 尚未在此发布
 
-争议机制设计——即[章程](https://github.com/NTARI-RAND/bylaws) §1.5 所定义的“争议机制设计”——
+争议机制设计——即[章程](https://github.com/NTARI-RAND/bylaws) §1.5 (v1.0) 所定义的“争议机制设计”——
 以及结构与机器人相关文章，目前保存在 NTARI 的文件库中，尚未纳入本仓库。
 
 ## 许可证
