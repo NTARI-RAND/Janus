@@ -6,8 +6,10 @@
 
 # Arquitetura de Dupla Face (Janus Facing Architecture)
 
+**Documento oficial (em inglês): [janus-facing-architecture.md](janus-facing-architecture.md) — o texto que o conselho fundador aprovou em 2026-12-10.** A tradução do documento para este idioma segue o texto em inglês de 2026-09-08.
+
 O documento oficial da Arquitetura de Dupla Face (JFA), sob a curadoria do
-Network Theory Applied Research Institute, Inc. (NTARI) nos termos do §1.4(a) do
+Network Theory Applied Research Institute, Inc. (NTARI) nos termos do §1.6(a) do
 [seu estatuto](https://github.com/NTARI-RAND/bylaws).
 
 A JFA permite que as comunidades enfrentem a realidade econômica do prossumo e
@@ -99,7 +101,7 @@ isso, o substituto é rotulado como tal.
 ## Ainda não publicado aqui
 
 O projeto da mecânica de disputas — "o projeto da mecânica de disputas", tal
-como [o estatuto](https://github.com/NTARI-RAND/bylaws) o define no §1.5 — e os
+como [o estatuto](https://github.com/NTARI-RAND/bylaws) o define no §1.5 (v1.0) — e os
 artigos sobre estrutura e robótica estão guardados no acervo de documentos
 da NTARI e ainda não estão neste repositório.
 

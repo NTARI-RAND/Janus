@@ -14,9 +14,11 @@
 > https://github.com/NTARI-RAND/Janus, o pana e "pull request". pana sina li
 > pona tawa mi mute.
 
+**lipu suli (toki Inli): [janus-facing-architecture.md](janus-facing-architecture.md) — kulupu lawa pi jan open li wile e toki ni lon tenpo 2026-12-10.** lipu suli pi toki ni li kama tan toki Inli pi tenpo 2026-09-08.
+
 lipu ni li lipu suli pi nasin Janus Facing Architecture (JFA). kulupu
 Network Theory Applied Research Institute, Inc. (NTARI) li awen e ona, lon nasin
-pi [lipu lawa ona](https://github.com/NTARI-RAND/bylaws) kipisi §1.4(a).
+pi [lipu lawa ona](https://github.com/NTARI-RAND/bylaws) kipisi §1.6(a).
 
 nasin JFA li pana e ken tawa kulupu: kulupu li ken pali tawa lon pi esun ni: jan
 ale li jan pali jo (prosumership). nasin JFA li pana kin e nasin tawa: tan mani
@@ -114,7 +116,7 @@ sitelen nimi ona, li jo ala e "checked".
 ## lipu ni li lon ala poki ni lon tenpo ni
 
 lipu pi nasin pi toki utala (dispute-mechanics design) — "the dispute-mechanics
-design" sama [lipu lawa](https://github.com/NTARI-RAND/bylaws) kipisi §1.5 li
+design" sama [lipu lawa](https://github.com/NTARI-RAND/bylaws) kipisi §1.5 (v1.0) li
 toki e ona — en lipu pi nasin kulupu (structure) en lipu pi jan ilo (robotics)
 li lon poki lipu pi kulupu NTARI. ona li lon ala poki ni lon tenpo ni.
 

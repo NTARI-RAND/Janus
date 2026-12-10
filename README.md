@@ -1,8 +1,10 @@
 # Janus Facing Architecture
 
+**Official document: [janus-facing-architecture.md](janus-facing-architecture.md) — the text the founder board approved on 2026-12-10.**
+
 The official document of the Janus Facing Architecture (JFA), stewarded by
 Network Theory Applied Research Institute, Inc. (NTARI) under
-[its bylaws](https://github.com/NTARI-RAND/bylaws) §1.4(a).
+[its bylaws](https://github.com/NTARI-RAND/bylaws) §1.6(a).
 
 JFA lets communities address the economic reality of prosumership and offers a
 path from exogenous, chartal money to endogenous mutual credit. It is organized
@@ -22,7 +24,8 @@ and protocol.
 | **Prior instruments** | [Historical Docs/](Historical%20Docs/) |
 
 The English document is authoritative. Translations are provided for reach, not
-for interpretation.
+for interpretation. They follow the English text of 2026-09-08, not the text
+approved on 2026-12-10.
 
 | Language | File |
 |---|---|
@@ -107,10 +110,10 @@ runner, so the stand-in is labeled instead.
 
 ## Not yet published here
 
-The dispute-mechanics design — "the dispute-mechanics design" as
-[the bylaws](https://github.com/NTARI-RAND/bylaws) §1.5 defines it — and the
-structure and robotics articles are held in NTARI's document store and are not
-in this repository yet.
+The dispute-mechanics design — "the dispute-mechanics design" as version 1.0
+of [the bylaws](https://github.com/NTARI-RAND/bylaws) defines it in §1.5 — and
+the robotics article are held in NTARI's document store and are not in this
+repository yet.
 
 ## License
 

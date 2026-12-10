@@ -6,9 +6,11 @@
 
 # Arquitectura de Doble Faz (Janus Facing Architecture)
 
+**Documento oficial (en inglés): [janus-facing-architecture.md](janus-facing-architecture.md) — el texto que la junta fundadora aprobó el 2026-12-10.** La traducción del documento a este idioma sigue el texto en inglés del 2026-09-08.
+
 El documento oficial de la Arquitectura de Doble Faz (JFA), custodiado por
 Network Theory Applied Research Institute, Inc. (NTARI) conforme a
-[sus estatutos](https://github.com/NTARI-RAND/bylaws) §1.4(a).
+[sus estatutos](https://github.com/NTARI-RAND/bylaws) §1.6(a).
 
 JFA permite a las comunidades atender la realidad económica del prosumo y ofrece
 un camino del dinero chartal exógeno al crédito mutuo endógeno. Se organiza en
@@ -100,7 +102,7 @@ etiqueta como tal.
 ## Aún no publicado aquí
 
 El diseño de la mecánica de disputas — "el diseño de la mecánica de disputas"
-tal como lo definen [los estatutos](https://github.com/NTARI-RAND/bylaws) §1.5 —
+tal como lo definen [los estatutos](https://github.com/NTARI-RAND/bylaws) §1.5 (v1.0) —
 y los artículos de estructura y de robótica se conservan en el almacén de
 documentos de NTARI y todavía no están en este repositorio.
 

@@ -11,8 +11,10 @@
 
 # L'architecture bifrons (Janus Facing Architecture)
 
+**Document officiel (en anglais) : [janus-facing-architecture.md](janus-facing-architecture.md) — le texte que le conseil fondateur a approuvé le 2026-12-10.** La traduction du document dans cette langue suit le texte anglais du 2026-09-08.
+
 Le document officiel de l'architecture bifrons (JFA), dont Network Theory
-Applied Research Institute, Inc. (NTARI) assure l'intendance en vertu du §1.4(a)
+Applied Research Institute, Inc. (NTARI) assure l'intendance en vertu du §1.6(a)
 de [ses statuts](https://github.com/NTARI-RAND/bylaws).
 
 JFA permet aux communautés de traiter la réalité économique de la prosommation et
@@ -106,7 +108,7 @@ plutôt étiqueté comme tel.
 ## Pas encore publié ici
 
 La conception des mécanismes de litige — « la conception des mécanismes de
-litige » telle que la définit le §1.5 des
+litige » telle que la définit le §1.5 (v1.0) des
 [statuts](https://github.com/NTARI-RAND/bylaws) — ainsi que les articles sur la
 structure et la robotique sont conservés dans le dépôt documentaire de NTARI et
 ne figurent pas encore dans ce dépôt.

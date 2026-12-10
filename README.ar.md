@@ -6,9 +6,11 @@
 
 # العمارة ذات الوجهين (Janus Facing Architecture)
 
+**الوثيقة الرسمية (بالإنجليزية): [janus-facing-architecture.md](janus-facing-architecture.md) — النص الذي وافق عليه مجلس المؤسِّسين في 2026-12-10.** أما ترجمة الوثيقة إلى هذه اللغة فتتبع النص الإنجليزي بتاريخ 2026-09-08.
+
 الوثيقة الرسمية للعمارة ذات الوجهين (JFA)، ويتولّى رعايتها
 Network Theory Applied Research Institute, Inc. (NTARI) بموجب
-[لوائحه الداخلية](https://github.com/NTARI-RAND/bylaws) §1.4(a).
+[لوائحه الداخلية](https://github.com/NTARI-RAND/bylaws) §1.6(a).
 
 تتيح JFA للمجتمعات معالجة الواقع الاقتصادي للإنتاج-الاستهلاك المشترك، وتوفّر
 مساراً من النقد الإلزامي خارجي المنشأ إلى الائتمان المتبادل داخلي المنشأ. وهي
@@ -95,7 +97,7 @@ python jfa-conformance-suite.py --project PATH  # check a repo's open-questions 
 ## ما لم يُنشر هنا بعد
 
 تصميم آليات النزاع — "تصميم آليات النزاع" كما تعرّفه
-[اللوائح الداخلية](https://github.com/NTARI-RAND/bylaws) §1.5 — ومقالات الهيكل
+[اللوائح الداخلية](https://github.com/NTARI-RAND/bylaws) §1.5 (v1.0) — ومقالات الهيكل
 والروبوتات محفوظة في مستودع وثائق NTARI، وليست في هذا المستودع بعد.
 
 ## الترخيص
