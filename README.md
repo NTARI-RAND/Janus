@@ -7,7 +7,7 @@ Network Theory Applied Research Institute, Inc. (NTARI) under
 JFA lets communities address the economic reality of prosumership and offers a
 path from exogenous, chartal money to endogenous mutual credit. It is organized
 into five functional layers — Substrate, Record, Covenant, Governance, and
-Economy & Information — each implemented in three tiers: frontend, orchestrator,
+Economy & Information — each implemented in three tiers: frontend, orchestration,
 and protocol.
 
 ## The document
@@ -96,7 +96,7 @@ ID fails the run.
 Exit code 0 when every executed check passes, 1 otherwise. Run it after any
 edit to the official document.
 
-Of the 26 registered invariants, 3 are bound here at the document layer and 23
+Of the 23 registered invariants, 2 are bound here at the document layer and 21
 are **delegated** — they bind running software or a governance instrument, and
 can only be enforced by tests living beside that code or that instrument. They
 are carried in the registry with stable IDs and reported as delegated and

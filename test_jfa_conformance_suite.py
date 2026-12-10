@@ -39,7 +39,8 @@ class RegistryAnchorTests(unittest.TestCase):
     def test_reports_missing_sections_and_anchors_in_registry_order(self):
         self.assertTrue(self.suite.check_registry_anchors(self.by_key).ok)
         del self.by_key["intro"]
-        self.by_key["governance"]["text"] = ""
+        lines = self.by_key["lines"]
+        lines["text"] = lines["text"].replace("trust or faith", "trust or credit")
 
         result = self.suite.check_registry_anchors(self.by_key)
 
@@ -48,7 +49,7 @@ class RegistryAnchorTests(unittest.TestCase):
             result.detail,
             "INTRO-janus: section 'intro' not found; "
             "INTRO-endogenous: section 'intro' not found; "
-            "GOV-prosumer-membership: anchor absent from section 'governance'",
+            "L9: anchor absent from section 'lines'",
         )
 
 
@@ -64,7 +65,7 @@ class InvariantLookupTests(unittest.TestCase):
         self.assertEqual(result.stderr, "")
         lines = result.stdout.splitlines()
         self.assertIn("Invariant: REC-public-chain", lines)
-        self.assertIn("Section: Record Layer", lines)
+        self.assertIn("Section: Terms", lines)
         self.assertIn("Enforcement: implementation", lines)
         self.assertRegex(result.stdout, r"(?m)^Anchor: \S")
         self.assertRegex(result.stdout, r"(?m)^Expected evidence: \S")
@@ -93,7 +94,7 @@ class InvariantLookupTests(unittest.TestCase):
     def test_lookup_reports_document_and_instrument_categories(self):
         for invariant, section, enforcement in (
             ("INTRO-janus", "Introduction", "document"),
-            ("GOV-prosumer-membership", "Governance Layer", "instrument"),
+            ("L10", "The Lines That Cannot Be Crossed", "instrument"),
         ):
             with self.subTest(invariant=invariant):
                 result = self.run_suite("--explain", invariant)
@@ -129,6 +130,64 @@ class InvariantLookupTests(unittest.TestCase):
         self.assertEqual(result.returncode, 2)
         self.assertEqual(result.stdout, "")
         self.assertIn("not allowed with argument --list", result.stderr)
+
+
+class ParseDocumentTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        spec = spec_from_file_location("jfa_conformance", SUITE)
+        cls.suite = module_from_spec(spec)
+        spec.loader.exec_module(cls.suite)
+
+    def test_sections_nest_by_heading_level(self):
+        sections = self.suite.parse_document(
+            "# Title\n\n## A\n\n### A1\n\none\n\n### A2\n\n## B\n"
+        )
+        self.assertEqual(
+            [(s["title"], s["level"], s["parent"]) for s in sections],
+            [("Title", 1, None), ("A", 2, 0), ("A1", 3, 1), ("A2", 3, 1), ("B", 2, 0)],
+        )
+        self.assertEqual(sections[1]["subs"], ["A1", "A2"])
+        self.assertIn("one", sections[1]["text"])
+        self.assertNotIn("one", sections[4]["text"])
+
+    def test_setext_title_leaves_the_section_it_closes(self):
+        sections = self.suite.parse_document("# Title\n\n## A\n\nbody\n\nB\n---\n\nmore\n")
+        title, a, b = sections
+        self.assertEqual((b["title"], b["level"], b["parent"]), ("B", 2, 0))
+        self.assertNotIn("B", a["text"])
+        self.assertIn("B\n---\n", title["text"])
+        self.assertIn("more", b["text"])
+
+
+class LicensingTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        spec = spec_from_file_location("jfa_conformance", SUITE)
+        cls.suite = module_from_spec(spec)
+        spec.loader.exec_module(cls.suite)
+        cls.document = SUITE.with_name("janus-facing-architecture.md").read_text(
+            encoding="utf-8"
+        )
+
+    def test_document_states_agpl_only_and_no_cc_by_sa(self):
+        result = self.suite.check_licensing(self.document)
+        self.assertTrue(result.ok, result.detail)
+
+    def test_reports_a_cc_by_sa_statement(self):
+        for statement in ("CC BY-SA 4.0", "Creative Commons Attribution-ShareAlike 4.0"):
+            with self.subTest(statement=statement):
+                result = self.suite.check_licensing(
+                    f"{self.document}\nThe specification is licensed under {statement}.\n"
+                )
+                self.assertFalse(result.ok)
+                self.assertIn("CC BY-SA stated", result.detail)
+
+    def test_reports_a_missing_agpl_only_statement(self):
+        document = self.document.replace("AGPL-3.0-only", "AGPL-3.0-or-later")
+        result = self.suite.check_licensing(document)
+        self.assertFalse(result.ok)
+        self.assertEqual(result.detail, "AGPL-3.0-only not stated")
 
 
 if __name__ == "__main__":

@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """JFA conformance suite — bound to the official document
-(janus-facing-architecture.md, 2026-08-24 rebuild).
+(janus-facing-architecture.md: the 2026-08-24 rebuild, restructured on
+2026-12-10 so that The Standard holds the terms, the lines and the layers).
 
 The prior instrument and its suite are preserved in Historical Docs as
 *-pre-rebuild-2026-08-24.*. Their clause-numbered IDs are retired; this
@@ -11,24 +12,26 @@ the old ID is noted for lineage. Which concepts carried, changed, or
 retired is recorded in jfa-concept-triage-2026-08-24.md.
 
 What it checks, executably, right now (the DOCUMENT checks):
-  * Each of the nine required sections appears once, in order: Introduction,
-    Principles, the five layers (Substrate, Record, Covenant, Governance,
-    Economy & Information), The Lines That Cannot Be Crossed, References.
+  * Each of the twelve required sections appears once, in order and in its
+    place: the level-two sections Introduction, The Standard and References,
+    and, directly inside The Standard, License, Terms, The Lines That Cannot
+    Be Crossed, Functional layers and the five layers (Substrate, Record,
+    Covenant, Governance, Economy & Information). Other sections, such as the
+    worked example, may appear anywhere.
   * Every layer section carries the three tiers in order:
-    Protocol, Orchestrator, Frontend.
+    Protocol, Orchestration, Frontend.
   * The lines section carries exactly twelve numbered lines.
   * Every registered invariant's anchor phrase appears inside the section
     that carries it, so the text and this registry cannot drift apart.
-  * Licensing is stated: AGPL for software, CC BY-SA for the specification.
+  * Licensing is stated: AGPL-3.0-only, and no CC BY-SA.
   * Retired concepts stay retired: the document must not reintroduce
     replay/mirror ledger state, countersigned checkpoints, or the old
     no-central-chain rule (all retired or reversed by the 2026-08-24
     triage), and must carry no product names.
   * The document is PII-free beyond the organizational footer.
-  * History is preserved: the document points at Historical Docs, and when
-    the folder sits beside the document, the pre-rebuild instrument is
-    actually in it.
-  * The stack's own open-questions document exists beside the official
+  * History is preserved: when the Historical Docs folder sits beside the
+    document, a prior instrument is in it.
+  * The stack's own open-questions file exists beside the official
     document and its entries carry status.
 
 What it does NOT check, and says so (the DELEGATED registry):
@@ -73,7 +76,7 @@ What --bindings does, and what it does not:
 Exit code 0 when every executed check passes or a registry query succeeds.
 Exit code 1 when a check fails or an invariant ID is unknown.
 
-Software: AGPL-3.0 · Specification it verifies: CC BY-SA 4.0.
+Software and the specification it verifies: AGPL-3.0-only.
 """
 
 import argparse
@@ -106,53 +109,43 @@ Invariant = namedtuple("Invariant", "id section anchor binding note")
 
 REGISTRY = [
     # Introduction — posture
-    Invariant("INTRO-janus", "intro", "faces demands for both production and consumption",
-              "document", "posture statement; carried by presence (reworded 2026-08-27)"),
-    Invariant("INTRO-endogenous", "intro", "endogenous mutual credit",
-              "document", "posture statement; carried by presence"),
-    # Principles
-    Invariant("P-coordinate-check", "principles", "never split into rulers and ruled",
-              "document", "posture statement; carried by presence (was 2.4)"),
-    Invariant("P-cost-of-leaving", "principles", "disciplined by the cost of leaving it",
-              "instrument", "governance instrument assigns each layer's discipline by exit cost (was 2.3)"),
-    Invariant("P-lean-code", "principles", "auditable whole",
-              "implementation", "protocol repo: dependency audit in CI - standard library only; copyleft check (was 8.2)"),
-    # Substrate layer — the residential posture
+    Invariant("INTRO-janus", "intro", "produces and consumes value at the same time",
+              "document", "posture statement; carried by presence (reworded 2026-08-27; re-anchored 2026-12-10)"),
+    Invariant("INTRO-endogenous", "intro", "money that members issue to one another as they trade",
+              "document", "posture statement; carried by presence (re-anchored 2026-12-10, when the Introduction defined mutual credit without the word \"endogenous\")"),
+    # Terms — the definitions The Standard relies on (section new 2026-12-10).
+    # The definitions of Public chain and Witness state the record topology,
+    # the witness pool and the routing of claims.
+    Invariant("REC-public-chain", "terms", "one chain of hashes distributed across the substrate",
+              "implementation", "record tests: single public chain on substrate serving non-parties (reverses old 9.3; re-anchored to the Public chain definition 2026-12-10)"),
+    Invariant("REC-witness-work", "terms", "witnesses are compensated for the use of their machines",
+              "implementation", "substrate tests: witnessing assigned as compensated work of the record layer (reworded 2026-08-27; anchor retracked 2026-09-17; re-anchored to the Witness definition 2026-12-10)"),
+    Invariant("REC-witness-minimum", "terms", "each operator hires two random witnesses",
+              "implementation", "deployment tests: each operator platform has two witnesses, drawn at random (was 8.3; reworded 2026-08-25; re-anchored to the Witness definition 2026-12-10, which no longer states the unfederated label)"),
+    Invariant("REC-witness-draw", "terms", "drawn from a pool of users who sign up to provide witnessing service",
+              "implementation", "record tests: witnesses are drawn only from the pool of users who signed up to provide witnessing service (lineage REC-witness-work; new 2026-10-07 as a draw seeded from the public chain; re-anchored to the Witness definition 2026-12-10, which states the pool and not the seed)"),
+    Invariant("COV-adjudicators", "terms", "their conduct as adjudicators",
+              "implementation", "covenant tests: witnesses are rated on their conduct as adjudicators (was 7.2-adjudicator-rated; anchor retracked 2026-09-30; re-anchored to the Witness definition 2026-12-10)"),
+    Invariant("COV-operators-adjudicate", "terms", "against a prosumer the operator",
+              "implementation", "dispute tests: the operator decides a prosumer's claim against another prosumer on its platform (new 2026-08-25; re-anchored to the Witness definition 2026-12-10)"),
+    Invariant("COV-operator-dispute-witnesses", "terms", "against an operator the witnesses",
+              "implementation", "dispute tests: the witnesses decide a prosumer's claim against an operator, so no operator decides its own case (new 2026-09-22; instrument-bound until 2026-12-10, when the Witness definition stated the routing)"),
+    Invariant("COV-witness-adjudication", "terms", "across instances the witnesses of the orchestrator",
+              "implementation", "dispute tests: the orchestrator's witnesses decide claims across instances (new 2026-08-25; re-anchored to the Witness definition 2026-12-10)"),
+    # Substrate layer — the protocol tier
     Invariant("SUB-no-inbound-requirement", "substrate", "without requiring open inbound ports or a static address",
-              "implementation", "node tests: a node registers, heartbeats, polls for work and reports over outbound connections only - no listening port, no static IP, behind NAT/CGNAT and dynamic addressing; the residential case of L11 (new 2026-09-08)"),
-    Invariant("SUB-redundant-execution", "substrate", "runs on at least two independent hosts",
-              "implementation", "substrate tests: work whose result settles a spend or enters the record executes on at least two independent hosts and their disagreement is rated, never trusted; integrity-assured, not confidentiality-assured (open question 9(c) resolved; new 2026-10-07)"),
-    # Record layer — the topology
-    Invariant("REC-six-holders", "record", "held by six parties",
-              "implementation", "record tests: each of the two prosumers, the operator, the orchestrator, and both witnesses keep records beside the chain (was REC-four-holders; recounted 2026-08-27; orchestrator added and anchor retracked 2026-09-30)"),
-    Invariant("REC-public-chain", "record", "one public chain distributed across the substrate",
-              "implementation", "record tests: single public chain on substrate serving non-parties (reverses old 9.3)"),
-    Invariant("REC-truth-not-currency", "record", "never a currency unit",
-              "implementation", "federation tests: what crosses record communities is reputation and history only"),
-    Invariant("REC-witness-minimum", "record", "label itself unfederated",
-              "implementation", "deployment tests: an operator platform with fewer than two independent witnesses forces the unfederated label (was 8.3; reworded 2026-08-25)"),
-    Invariant("REC-witness-work", "record", "compensating the prosumers who keep the record",
-              "implementation", "substrate tests: record-keeping and witnessing assigned as compensated substrate work (reworded 2026-08-27; anchor retracked to the frontend market wording 2026-09-17)"),
-    Invariant("REC-witness-draw", "record", "assigned by a draw seeded from the public chain",
-              "implementation", "record tests: witness assignment by a draw seeded from a public-chain block hash, verifiable by anyone; the substrate market pays the witness, never the operator observed (lineage REC-witness-work; new 2026-10-07)"),
-    # Covenant layer
-    Invariant("COV-adjudicators", "covenant", "the parties to it rate the adjudicator",
-              "implementation", "covenant tests: adjudication conduct ratable by the parties to the adjudication - the operator on a platform, the witnesses across platforms (was 7.2-adjudicator-rated; anchor retracked 2026-09-30)"),
-    Invariant("COV-operators-adjudicate", "covenant", "platform operators adjudicate between their prosumers",
-              "implementation", "dispute tests: adjudication of apparent covenant breaches performed by platform operators (new 2026-08-25)"),
-    Invariant("COV-witness-adjudication", "covenant", "adjudicated at the witness layer",
-              "implementation", "dispute tests: cross-platform disputes adjudicated by the exchange's witnesses (new 2026-08-25)"),
-    Invariant("COV-operator-dispute-witnesses", "covenant", "no operator adjudicates a dispute to which it is a party",
-              "instrument", "P1-001 §10.9 routes a prosumer's dispute with its own operator to that platform's standing witnesses; dispute tests: a platform's routing never seats an operator on its own case (new 2026-09-22; lineage COV-operators-adjudicate, COV-witness-adjudication)"),
+              "implementation", "node tests: a node registers, heartbeats, polls for work and reports over outbound connections only - no listening port, no static IP, behind NAT/CGNAT and dynamic addressing; the residential case of L11 (new 2026-09-08; sentence restored to the protocol tier 2026-12-10)"),
     # Governance and E&I operational detail (delegates/recall, reopening decided
     # matters, operator economic management, the hybrid definition) moved to the
     # bylaws and companion-article level on 2026-08-27; GOV-delegates, GOV-reopen,
     # EI-operator-economy and EI-hybrid are retired from this registry.
-    # Governance layer — membership and the franchise, returned to the document
-    # on 2026-09-22 because a vote resting on an instrument the architecture can
-    # be read to forbid is a paper check (amendment of 2026-09-22, §1).
-    Invariant("GOV-prosumer-membership", "governance", "by participating as a prosumer on a federated platform",
-              "instrument", "P1-001 §§3.3, 3.8: a prosumer of a federated platform may take up membership of the stewardship organization on the terms its bylaws provide (new 2026-09-22)"),
+    # Retired 2026-12-10, because the document no longer states them: the
+    # Principles section is gone (P-coordinate-check, P-cost-of-leaving,
+    # P-lean-code); the Substrate and Record tiers no longer state the
+    # two-host rule or the six holders (SUB-redundant-execution,
+    # REC-six-holders); L4 carries what crosses between communities
+    # (REC-truth-not-currency); and the Governance layer no longer states the
+    # membership terms (GOV-prosumer-membership).
     # The lines that cannot be crossed
     Invariant("L1", "lines", "always summing to zero",
               "implementation", "economy tests: each exchange moves two balances netting to zero (was 7.1-zero-sum)"),
@@ -161,40 +154,46 @@ REGISTRY = [
     Invariant("L3", "lines", "no shared unit no conversion between communities",
               "implementation", "economy tests: sovereign units; no convertibility (was 9.7)"),
     Invariant("L4", "lines", "value stays home only truth crosses",
-              "implementation", "cross-community tests: only recorded history crosses (was 9.8)"),
+              "implementation", "cross-community tests: only recorded history crosses (was 9.8; carries REC-truth-not-currency from 2026-12-10)"),
     Invariant("L5", "lines", "bound atomically by the public chain",
               "implementation", "cross-community tests: paired sovereign spends bound by the chain; no clearer (was 7.2-atomic-cross, mechanism changed)"),
     Invariant("L6", "lines", "forgive harm by annotating never by erasing",
               "implementation", "record tests: no update-in-place, no delete; dismissal is annotation (was 9.1)"),
-    Invariant("L7", "lines", "no narratives no identities in the shared record",
-              "implementation", "commons schema tests: hashes, types, timestamps, references only (was 9.2; restored 2026-08-24)"),
-    Invariant("L8", "lines", "count of exchanges at each rating level",
-              "implementation", "covenant tests: full distribution carried; no scalar score anywhere (was 9.4)"),
-    Invariant("L9", "lines", "set by the operator and never derived from reputation",
-              "implementation", "boundary tests: one uniform limit per operator community, set by that operator; never per-member, never derived from reputation (was 9.5; operator-set 2026-08-25)"),
-    Invariant("L10", "lines", "published to the governance layer",
-              "instrument", "escrow switch to hybrid or full mutual credit gated by operator capacity, prosumer-network notice, and published local authorizations to provide mutual credit services, or a published finding that none is required; a switch to full mutual credit further ratified by the deployment's prosumers (was 8.7; regated 2026-08-25; review->authorization 2026-08-31; null case 2026-08-31; ratification 2026-10-07)"),
+    Invariant("L7", "lines", "no identities in the shared record",
+              "implementation", "commons schema tests: hashes, types, timestamps, references only (was 9.2; restored 2026-08-24; \"no narratives\" dropped from the line 2026-12-10)"),
+    Invariant("L8", "lines", "reputation is never one number",
+              "implementation", "covenant tests: full distribution carried; no scalar score anywhere (was 9.4; re-anchored 2026-12-10, when the line came to show the history of ratings at each level)"),
+    Invariant("L9", "lines", "trust or faith",
+              "implementation", "economy tests: reputation decides only whether a prosumer trades on trust (escrow) or on faith (credit); nothing else is derived from it (was 9.5; operator-set 2026-08-25; rewritten 2026-12-10, when the credit limit left the line)"),
+    Invariant("L10", "lines", "published to the frontend tier of the governance layer",
+              "instrument", "escrow switch to hybrid or full mutual credit gated by operator capacity, ratification by the prosumer network, and published local authorizations to provide mutual credit services, or a published finding that none is required (was 8.7; regated 2026-08-25; review->authorization 2026-08-31; null case 2026-08-31; ratification 2026-10-07; ratification of either switch, and publication to the governance layer's frontend tier, 2026-12-10)"),
     Invariant("L11", "lines", "whose removal could stop the network",
               "implementation", "deployment tests: participant-owned hardware; no hosting chokepoint (was 8.1)"),
     Invariant("L12", "lines", "survive any frontend",
               "implementation", "exit tests: positions and history survive frontend and operator loss via the public chain and per-party records (was 7.3-exit/9.9, mechanism changed)"),
 ]
 
-# Section keys in required order, with the heading each must match.
+# The required sections in document order: (key, the heading each must match,
+# the key of the section that must hold it). A section with no parent key is a
+# level-two section; one with a parent key must sit directly inside it.
 SECTION_KEYS = [
-    ("intro", "Introduction"),
-    ("principles", "Principles"),
-    ("substrate", "Substrate Layer"),
-    ("record", "Record Layer"),
-    ("covenant", "Covenant Layer"),
-    ("governance", "Governance Layer"),
-    ("ei", "Economy & Information Layer"),
-    ("lines", "The Lines That Cannot Be Crossed"),
-    ("references", "References"),
+    ("intro", "Introduction", None),
+    ("standard", "The Standard", None),
+    ("license", "License", "standard"),
+    ("terms", "Terms", "standard"),
+    ("lines", "The Lines That Cannot Be Crossed", "standard"),
+    ("functional", "Functional layers", "standard"),
+    ("substrate", "Substrate Layer", "standard"),
+    ("record", "Record Layer", "standard"),
+    ("covenant", "Covenant Layer", "standard"),
+    ("governance", "Governance Layer", "standard"),
+    ("ei", "Economy & Information Layer", "standard"),
+    ("references", "References", None),
 ]
+SECTION_TITLES = dict((key, title) for key, title, _ in SECTION_KEYS)
 
 LAYER_KEYS = ["substrate", "record", "covenant", "governance", "ei"]
-TIER_TITLES = ["Protocol Tier", "Orchestrator Tier", "Frontend Tier"]
+TIER_TITLES = ["Protocol Tier", "Orchestration Tier", "Frontend Tier"]
 LINE_COUNT = 12
 
 # Product names must not appear anywhere: the document is product-agnostic.
@@ -230,9 +229,15 @@ class Result:
 
 
 def parse_document(doc):
-    """Split at level-two headings and collect each section's tiers and line numbers.
+    """Return one section for each heading, in document order.
 
-    Fenced code stays in the section text but contributes no headings or line numbers.
+    A section runs from its heading to the next heading at the same or a
+    higher level, so its text holds the sections nested inside it. Each
+    section records its heading level, the index of the section that holds it
+    ("parent", None at the outermost level), the titles of the headings
+    directly inside it ("subs") and the numbers of the numbered lines in its
+    text ("line_numbers"). Fenced code stays in the text but contributes no
+    headings or line numbers.
     """
     atx_heading = re.compile(r"^ {0,3}(#{1,6})(?:[ \t]+(.*)|$)")
     setext_underline = re.compile(r"^ {0,3}(-+|=+)[ \t]*$")
@@ -243,13 +248,13 @@ def parse_document(doc):
     )
     numbered_line = re.compile(r"^(\d+)\.(?:\s|$)")
     sections = []
-    section = None
+    open_sections = []
     paragraph = []
     fence_closer = None
     for line in doc.splitlines():
         if fence_closer is not None:
-            if section is not None:
-                section["text"].append(line + "\n")
+            for index in open_sections:
+                sections[index]["text"].append(line + "\n")
             if fence_closer.fullmatch(line):
                 fence_closer = None
             continue
@@ -257,7 +262,7 @@ def parse_document(doc):
         fence = fence_opener.match(line)
         heading = atx_heading.match(line)
         underline = setext_underline.match(line)
-        level, title = 0, ""
+        level, title, title_lines = 0, "", 0
         if fence and (fence[1][0] == "~" or "`" not in fence[2]):
             marker = fence[1]
             fence_closer = re.compile(rf" {{0,3}}{marker[0]}{{{len(marker)},}}[ \t]*")
@@ -267,41 +272,68 @@ def parse_document(doc):
             title = re.sub(r"[ \t]+#+[ \t]*$", "", heading[2] or "").strip()
             paragraph.clear()
         elif underline:
-            if underline[1][0] == "-" and paragraph:
-                level, title = 2, " ".join(paragraph)
-                if section is not None:
-                    del section["text"][-len(paragraph):]
+            if paragraph:
+                level = 2 if underline[1][0] == "-" else 1
+                title, title_lines = " ".join(paragraph), len(paragraph)
             paragraph.clear()
         elif not line.strip() or other_block.match(line):
             paragraph.clear()
         else:
             paragraph.append(line.strip())
 
-        if level == 2:
-            section = {"title": title, "text": [], "subs": [], "line_numbers": []}
-            sections.append(section)
-        elif section is not None:
-            if level == 3:
-                section["subs"].append(title)
-            number = numbered_line.match(line)
+        if level:
+            # The heading closes every open section at its level or deeper. A
+            # setext title was first read as paragraph text, so take it back
+            # out of the sections it closes.
+            while open_sections and sections[open_sections[-1]]["level"] >= level:
+                closed = sections[open_sections.pop()]
+                if title_lines:
+                    del closed["text"][-title_lines:]
+            for index in open_sections:
+                sections[index]["text"].append(line + "\n")
+            parent = open_sections[-1] if open_sections else None
+            if parent is not None:
+                sections[parent]["subs"].append(title)
+            sections.append({"title": title, "level": level, "parent": parent,
+                             "text": [], "subs": [], "line_numbers": []})
+            open_sections.append(len(sections) - 1)
+            continue
+
+        number = numbered_line.match(line)
+        for index in open_sections:
             if number:
-                section["line_numbers"].append(number[1])
-            section["text"].append(line + "\n")
+                sections[index]["line_numbers"].append(number[1])
+            sections[index]["text"].append(line + "\n")
 
     for section in sections:
         section["text"] = "".join(section["text"])
     return sections
 
 
+def find_required(sections):
+    """Map each required section key to the indexes of the headings that match it.
+
+    A key with no parent key matches a level-two heading with its title. A key
+    with a parent key matches a heading with its title directly inside a
+    heading that matches the parent key. SECTION_KEYS lists every parent
+    before its children.
+    """
+    titles = [normalize(sec["title"]) for sec in sections]
+    found = {}
+    for key, title, parent_key in SECTION_KEYS:
+        wanted = normalize(title)
+        parents = None if parent_key is None else set(found[parent_key])
+        found[key] = [index for index, sec in enumerate(sections)
+                      if titles[index] == wanted
+                      and (sec["level"] == 2 if parents is None
+                           else sec["parent"] in parents)]
+    return found
+
+
 def key_sections(sections):
-    """Map section keys to parsed sections by matching expected titles."""
-    by_key = {}
-    for key, title in SECTION_KEYS:
-        for sec in sections:
-            if normalize(sec["title"]) == normalize(title):
-                by_key[key] = sec
-                break
-    return by_key
+    """Map section keys to the first parsed section that matches each."""
+    return dict((key, sections[indexes[0]])
+                for key, indexes in find_required(sections).items() if indexes)
 
 
 # --------------------------------------------------------------------------
@@ -309,22 +341,22 @@ def key_sections(sections):
 # --------------------------------------------------------------------------
 
 def check_sections(sections):
+    found = find_required(sections)
     problems = []
-    expected = [normalize(title) for _, title in SECTION_KEYS]
-    got = [normalize(s["title"]) for s in sections]
-    counts = Counter(got)
-    duplicates = [t for t in expected if counts[t] > 1]
+    duplicates = [normalize(title) for key, title, _ in SECTION_KEYS
+                  if len(found[key]) > 1]
     if duplicates:
         problems.append("duplicate required sections: %s" % ", ".join(duplicates))
-    missing = [t for t in expected if counts[t] == 0]
+    missing = [normalize(title) for key, title, _ in SECTION_KEYS if not found[key]]
     if missing:
         problems.append("missing sections: %s" % ", ".join(missing))
     else:
-        order = [got.index(t) for t in expected]
+        order = [found[key][0] for key, _, _ in SECTION_KEYS]
         if order != sorted(order):
-            problems.append("sections out of order: %s" % got)
-    return Result("D1 nine sections present, ordered, titled", not problems,
-                  "; ".join(problems))
+            problems.append("sections out of order: %s"
+                            % [normalize(sections[index]["title"]) for index in sorted(order)])
+    return Result("D1 %d required sections present, in place, ordered, titled"
+                  % len(SECTION_KEYS), not problems, "; ".join(problems))
 
 
 def check_tiers(by_key):
@@ -336,7 +368,7 @@ def check_tiers(by_key):
             continue
         if sec["subs"] != TIER_TITLES:
             problems.append("%s tiers %s, expected %s" % (key, sec["subs"], TIER_TITLES))
-    return Result("D2 every layer carries Protocol/Orchestrator/Frontend in order",
+    return Result("D2 every layer carries Protocol/Orchestration/Frontend in order",
                   not problems, "; ".join(problems))
 
 
@@ -370,11 +402,15 @@ def check_registry_anchors(by_key):
 def check_licensing(doc):
     norm = normalize(doc)
     problems = []
-    if "affero general public license" not in norm and "agpl" not in norm:
-        problems.append("AGPL not stated for the software")
-    if "cc by sa" not in norm and "sharealike" not in norm:
-        problems.append("CC BY-SA not stated for the specification")
-    return Result("D5 licensing stated (AGPL software, CC BY-SA spec)",
+    if "agpl 3 0 only" not in norm:
+        problems.append("AGPL-3.0-only not stated")
+    # The document left CC BY-SA on 2026-12-09: AGPL-3.0-only covers the
+    # specification as well as the software.
+    stated = [phrase for phrase in ("cc by sa", "sharealike", "creative commons")
+              if phrase in norm]
+    if stated:
+        problems.append("CC BY-SA stated (%s)" % ", ".join(stated))
+    return Result("D5 licensing stated (AGPL-3.0-only; no CC BY-SA)",
                   not problems, "; ".join(problems))
 
 
@@ -395,10 +431,10 @@ def check_no_pii(doc):
                   ("unexpected addresses: " + ", ".join(sorted(emails))) if emails else "")
 
 
-def check_history(doc, doc_path):
+def check_history(doc_path):
+    # The document stopped naming Historical Docs on 2026-12-08; the folder
+    # beside it must still hold the prior instruments.
     problems = []
-    if "historical docs" not in normalize(doc):
-        problems.append("document does not point at Historical Docs")
     hist = os.path.join(os.path.dirname(os.path.abspath(doc_path)), "Historical Docs")
     detail = ""
     if os.path.isdir(hist):
@@ -407,15 +443,15 @@ def check_history(doc, doc_path):
         else:
             detail = "prior instrument preserved in Historical Docs"
     else:
-        detail = "folder not beside this copy; text reference verified only"
-    return Result("D8 history preserved and referenced", not problems,
+        detail = "folder not beside this copy; not checked"
+    return Result("D8 history preserved", not problems,
                   "; ".join(problems) if problems else detail)
 
 
-def check_own_open_questions(doc, doc_path):
+def check_own_open_questions(doc_path):
+    # The document names no open questions since 2026-12-09; the file beside
+    # it must still exist, and its entries must carry status.
     problems = []
-    if "open questions" not in normalize(doc):
-        problems.append("document does not point at its open-questions file")
     oq = os.path.join(os.path.dirname(os.path.abspath(doc_path)), "OPEN-QUESTIONS.md")
     detail = ""
     if os.path.isfile(oq):
@@ -426,7 +462,7 @@ def check_own_open_questions(doc, doc_path):
             detail = "OPEN-QUESTIONS.md present with status language"
     else:
         problems.append("OPEN-QUESTIONS.md absent beside the document")
-    return Result("D9 the stack's own open-questions document is alive", not problems,
+    return Result("D9 the stack's own open-questions file is alive", not problems,
                   "; ".join(problems) if problems else detail)
 
 
@@ -644,7 +680,7 @@ def main():
                         if entry.id.replace("_", "-") == lookup_id), None)
         if inv is not None:
             print(f"Invariant: {inv.id}")
-            print(f"Section: {dict(SECTION_KEYS)[inv.section]}")
+            print(f"Section: {SECTION_TITLES[inv.section]}")
             print(f"Anchor: {inv.anchor}")
             print(f"Enforcement: {inv.binding}")
             print(f"Expected evidence: {inv.note}")
@@ -686,8 +722,8 @@ def main():
             check_licensing(doc),
             check_retired(doc),
             check_no_pii(doc),
-            check_history(doc, args.doc),
-            check_own_open_questions(doc, args.doc),
+            check_history(args.doc),
+            check_own_open_questions(args.doc),
         ]
         print_results("DOCUMENT CHECKS: %s" % os.path.basename(args.doc), results)
         all_ok = all(r.ok for r in results)
