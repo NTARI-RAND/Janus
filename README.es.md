@@ -27,6 +27,8 @@ y protocolo.
 | **Conceptos heredados de instrumentos anteriores** | [jfa-concept-triage-2026-08-24.md](jfa-concept-triage-2026-08-24.md) |
 | **Suite de conformidad ejecutable** | [jfa-conformance-suite.py](jfa-conformance-suite.py) |
 | **El sustrato bajo las restricciones de los proveedores (P1-004, artículo complementario)** | [P1-004_Substrate-Constraints_v0.1.md](P1-004_Substrate-Constraints_v0.1.md) |
+| **Diseño de la mecánica de disputas (documento complementario)** | [jfa-dispute-mechanics.md](jfa-dispute-mechanics.md) |
+| **Artículo sobre la estructura (documento complementario)** | [jfa-structure-article.md](jfa-structure-article.md) |
 | **Instrumentos anteriores** | [Historical Docs/](Historical%20Docs/) |
 
 El documento en inglés es el que tiene autoridad. Las traducciones se ofrecen
@@ -101,10 +103,8 @@ etiqueta como tal.
 
 ## Aún no publicado aquí
 
-El diseño de la mecánica de disputas — "el diseño de la mecánica de disputas"
-tal como lo definen [los estatutos](https://github.com/NTARI-RAND/bylaws) §1.5 (v1.0) —
-y los artículos de estructura y de robótica se conservan en el almacén de
-documentos de NTARI y todavía no están en este repositorio.
+El artículo de robótica se conserva en el almacén de documentos de NTARI y
+todavía no está en este repositorio.
 
 ## Licencia
 

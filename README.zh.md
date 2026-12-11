@@ -24,6 +24,8 @@ JFA 使社区得以应对产消一体（prosumership）的经济现实，并提�
 | **自先前文本承继的概念** | [jfa-concept-triage-2026-08-24.md](jfa-concept-triage-2026-08-24.md) |
 | **可执行的符合性测试套件** | [jfa-conformance-suite.py](jfa-conformance-suite.py) |
 | **运营商约束下的基质（P1-004，配套论文）** | [P1-004_Substrate-Constraints_v0.1.md](P1-004_Substrate-Constraints_v0.1.md) |
+| **争议机制设计（配套文件）** | [jfa-dispute-mechanics.md](jfa-dispute-mechanics.md) |
+| **结构相关文章（配套文件）** | [jfa-structure-article.md](jfa-structure-article.md) |
 | **先前文本** | [Historical Docs/](Historical%20Docs/) |
 
 英文文件具有权威性。提供译本是为了扩大覆盖面，而非用于解释。
@@ -86,8 +88,7 @@ python jfa-conformance-suite.py --project PATH  # check a repo's open-questions 
 
 ## 尚未在此发布
 
-争议机制设计——即[章程](https://github.com/NTARI-RAND/bylaws) §1.5 (v1.0) 所定义的“争议机制设计”——
-以及结构与机器人相关文章，目前保存在 NTARI 的文件库中，尚未纳入本仓库。
+机器人相关文章目前保存在 NTARI 的文件库中，尚未纳入本仓库。
 
 ## 许可证
 

@@ -21,6 +21,8 @@ and protocol.
 | **Concepts carried from prior instruments** | [jfa-concept-triage-2026-08-24.md](jfa-concept-triage-2026-08-24.md) |
 | **Executable conformance suite** | [jfa-conformance-suite.py](jfa-conformance-suite.py) |
 | **Substrate under carrier constraints (P1-004, companion paper)** | [P1-004_Substrate-Constraints_v0.1.md](P1-004_Substrate-Constraints_v0.1.md) |
+| **Dispute-mechanics design (companion)** | [jfa-dispute-mechanics.md](jfa-dispute-mechanics.md) |
+| **Article on the structure (companion)** | [jfa-structure-article.md](jfa-structure-article.md) |
 | **Prior instruments** | [Historical Docs/](Historical%20Docs/) |
 
 The English document is authoritative. Translations are provided for reach, not
@@ -110,9 +112,7 @@ runner, so the stand-in is labeled instead.
 
 ## Not yet published here
 
-The dispute-mechanics design — "the dispute-mechanics design" as version 1.0
-of [the bylaws](https://github.com/NTARI-RAND/bylaws) defines it in §1.5 — and
-the robotics article are held in NTARI's document store and are not in this
+The robotics article is held in NTARI's document store and is not in this
 repository yet.
 
 ## License

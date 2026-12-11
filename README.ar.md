@@ -27,6 +27,8 @@ Network Theory Applied Research Institute, Inc. (NTARI) بموجب
 | **المفاهيم المنقولة من الوثائق السابقة** | [jfa-concept-triage-2026-08-24.md](jfa-concept-triage-2026-08-24.md) |
 | **مجموعة اختبارات المطابقة القابلة للتنفيذ** | [jfa-conformance-suite.py](jfa-conformance-suite.py) |
 | **الركيزة في ظل قيود مزوّدي الاتصال (P1-004، ورقة مصاحبة)** | [P1-004_Substrate-Constraints_v0.1.md](P1-004_Substrate-Constraints_v0.1.md) |
+| **تصميم آليات النزاع (وثيقة مصاحبة)** | [jfa-dispute-mechanics.md](jfa-dispute-mechanics.md) |
+| **مقالة الهيكل (وثيقة مصاحبة)** | [jfa-structure-article.md](jfa-structure-article.md) |
 | **الوثائق السابقة** | [Historical Docs/](Historical%20Docs/) |
 
 الوثيقة الإنجليزية هي المرجع المعتمد. وتُقدَّم الترجمات لتوسيع نطاق الوصول، لا
@@ -96,9 +98,7 @@ python jfa-conformance-suite.py --project PATH  # check a repo's open-questions 
 
 ## ما لم يُنشر هنا بعد
 
-تصميم آليات النزاع — "تصميم آليات النزاع" كما تعرّفه
-[اللوائح الداخلية](https://github.com/NTARI-RAND/bylaws) §1.5 (v1.0) — ومقالات الهيكل
-والروبوتات محفوظة في مستودع وثائق NTARI، وليست في هذا المستودع بعد.
+مقالة الروبوتات محفوظة في مستودع وثائق NTARI، وليست في هذا المستودع بعد.
 
 ## الترخيص
 
