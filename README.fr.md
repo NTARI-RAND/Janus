@@ -32,6 +32,8 @@ niveaux : frontend, orchestrateur et protocole.
 | **Concepts repris des instruments antérieurs** | [jfa-concept-triage-2026-08-24.md](jfa-concept-triage-2026-08-24.md) |
 | **Suite de conformité exécutable** | [jfa-conformance-suite.py](jfa-conformance-suite.py) |
 | **Le substrat sous les contraintes des fournisseurs d'accès (P1-004, article d'accompagnement)** | [P1-004_Substrate-Constraints_v0.1.md](P1-004_Substrate-Constraints_v0.1.md) |
+| **Conception des mécanismes de litige (document d'accompagnement)** | [jfa-dispute-mechanics.md](jfa-dispute-mechanics.md) |
+| **Article sur la structure (document d'accompagnement)** | [jfa-structure-article.md](jfa-structure-article.md) |
 | **Instruments antérieurs** | [Historical Docs/](Historical%20Docs/) |
 
 Le document anglais fait foi. Les traductions sont fournies pour élargir la
@@ -107,11 +109,8 @@ plutôt étiqueté comme tel.
 
 ## Pas encore publié ici
 
-La conception des mécanismes de litige — « la conception des mécanismes de
-litige » telle que la définit le §1.5 (v1.0) des
-[statuts](https://github.com/NTARI-RAND/bylaws) — ainsi que les articles sur la
-structure et la robotique sont conservés dans le dépôt documentaire de NTARI et
-ne figurent pas encore dans ce dépôt.
+L'article sur la robotique est conservé dans le dépôt documentaire de NTARI et
+ne figure pas encore dans ce dépôt.
 
 ## Licence
 

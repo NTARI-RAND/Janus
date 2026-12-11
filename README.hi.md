@@ -29,6 +29,8 @@ JFA समुदायों को प्रोज़्यूमरशिप �
 | **पूर्ववर्ती पाठों से आगे लाई गई संकल्पनाएँ** | [jfa-concept-triage-2026-08-24.md](jfa-concept-triage-2026-08-24.md) |
 | **निष्पादन-योग्य अनुरूपता समुच्चय** | [jfa-conformance-suite.py](jfa-conformance-suite.py) |
 | **वाहक बाधाओं के अधीन आधार (P1-004, सहचर पत्र)** | [P1-004_Substrate-Constraints_v0.1.md](P1-004_Substrate-Constraints_v0.1.md) |
+| **विवाद-तंत्र अभिकल्पना (सहचर दस्तावेज़)** | [jfa-dispute-mechanics.md](jfa-dispute-mechanics.md) |
+| **संरचना संबंधी लेख (सहचर दस्तावेज़)** | [jfa-structure-article.md](jfa-structure-article.md) |
 | **पूर्ववर्ती पाठ** | [Historical Docs/](Historical%20Docs/) |
 
 अंग्रेज़ी दस्तावेज़ ही प्रामाणिक है। अनुवाद पहुँच बढ़ाने के लिए उपलब्ध कराए गए हैं,
@@ -100,10 +102,8 @@ python jfa-conformance-suite.py --project PATH  # check a repo's open-questions 
 
 ## अभी यहाँ प्रकाशित नहीं
 
-विवाद-तंत्र अभिकल्पना — "विवाद-तंत्र अभिकल्पना" जैसा कि
-[उपविधियाँ](https://github.com/NTARI-RAND/bylaws) §1.5 (v1.0) में इसे परिभाषित करती हैं — तथा
-संरचना और रोबोटिक्स संबंधी लेख NTARI के दस्तावेज़ भंडार में रखे हैं और अभी इस
-रिपॉज़िटरी में नहीं हैं।
+रोबोटिक्स संबंधी लेख NTARI के दस्तावेज़ भंडार में रखा गया है और अभी इस
+रिपॉज़िटरी में नहीं है।
 
 ## लाइसेंस
 

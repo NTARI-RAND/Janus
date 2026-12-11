@@ -38,6 +38,8 @@ ilo insa (orchestrator), en nasin insa (protocol).
 | **sona tan lipu lawa pi tenpo pini** | [jfa-concept-triage-2026-08-24.md](jfa-concept-triage-2026-08-24.md) |
 | **ilo pi lukin sama (ilo li ken pali e ona)** | [jfa-conformance-suite.py](jfa-conformance-suite.py) |
 | **kipisi ilo lon anpa pi lawa pi kulupu linja (P1-004, lipu poka)** | [P1-004_Substrate-Constraints_v0.1.md](P1-004_Substrate-Constraints_v0.1.md) |
+| **lipu pi nasin pi toki utala (dispute-mechanics design, lipu poka)** | [jfa-dispute-mechanics.md](jfa-dispute-mechanics.md) |
+| **lipu pi nasin kulupu (structure article, lipu poka)** | [jfa-structure-article.md](jfa-structure-article.md) |
 | **lipu lawa pi tenpo pini** | [Historical Docs/](Historical%20Docs/) |
 
 lipu pi toki Inli li lawa. lipu pi toki ante li lon tawa ni: jan mute li ken
@@ -115,10 +117,8 @@ sitelen nimi ona, li jo ala e "checked".
 
 ## lipu ni li lon ala poki ni lon tenpo ni
 
-lipu pi nasin pi toki utala (dispute-mechanics design) — "the dispute-mechanics
-design" sama [lipu lawa](https://github.com/NTARI-RAND/bylaws) kipisi §1.5 (v1.0) li
-toki e ona — en lipu pi nasin kulupu (structure) en lipu pi jan ilo (robotics)
-li lon poki lipu pi kulupu NTARI. ona li lon ala poki ni lon tenpo ni.
+lipu pi jan ilo (robotics) li lon poki lipu pi kulupu NTARI. ona li lon ala
+poki ni lon tenpo ni.
 
 ## nasin pi ken kepeken
 

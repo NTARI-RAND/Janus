@@ -27,6 +27,8 @@ orquestrador e protocolo.
 | **Conceitos herdados de instrumentos anteriores** | [jfa-concept-triage-2026-08-24.md](jfa-concept-triage-2026-08-24.md) |
 | **Suíte de conformidade executável** | [jfa-conformance-suite.py](jfa-conformance-suite.py) |
 | **Substrato sob restrições das operadoras (P1-004, artigo complementar)** | [P1-004_Substrate-Constraints_v0.1.md](P1-004_Substrate-Constraints_v0.1.md) |
+| **Projeto da mecânica de disputas (documento complementar)** | [jfa-dispute-mechanics.md](jfa-dispute-mechanics.md) |
+| **Artigo sobre a estrutura (documento complementar)** | [jfa-structure-article.md](jfa-structure-article.md) |
 | **Instrumentos anteriores** | [Historical Docs/](Historical%20Docs/) |
 
 O documento em inglês é o que faz fé. As traduções são oferecidas para ampliar o
@@ -100,10 +102,8 @@ isso, o substituto é rotulado como tal.
 
 ## Ainda não publicado aqui
 
-O projeto da mecânica de disputas — "o projeto da mecânica de disputas", tal
-como [o estatuto](https://github.com/NTARI-RAND/bylaws) o define no §1.5 (v1.0) — e os
-artigos sobre estrutura e robótica estão guardados no acervo de documentos
-da NTARI e ainda não estão neste repositório.
+O artigo sobre robótica está guardado no acervo de documentos da NTARI e
+ainda não está neste repositório.
 
 ## Licença
 
