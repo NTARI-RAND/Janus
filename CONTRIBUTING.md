@@ -47,6 +47,11 @@ python jfa-conformance-suite.py --bindings ../Cloudy   # report which delegated
                                                        # invariants a repo binds
 ```
 
+Add `--json` to any check run to print the same results as one JSON object on
+stdout, with the same exit code, for CI jobs that need to tell failed document
+checks, test citations and unbound invariants apart. The suite's docstring
+describes the fields.
+
 Exit code 0 when every executed check passes, 1 otherwise. It runs on every
 pull request as the **Conformance** check and takes well under a second.
 

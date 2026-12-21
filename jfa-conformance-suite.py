@@ -54,6 +54,22 @@ Usage:
   python jfa-conformance-suite.py --bindings REPO [REPO ...]
                                                   # also report which delegated
                                                   # invariants those repos bind
+  python jfa-conformance-suite.py --json [...]    # print the same check run as
+                                                  # one JSON object instead
+
+What --json prints:
+  One JSON object on stdout, with the same exit code as the text report.
+  "format" is 1. "mode" is "document" or "project", and "target" is the
+  checked path. "result" is "pass", "fail" or "error"; an error, such as a
+  missing document, also carries an "error" message. Each entry of "checks"
+  has "group" (document, project or bindings), "id" (D1, P1, B1, ...),
+  "name", "passed", "detail", and "required", which is false only for the
+  warning-level P5. "delegated" lists every delegated invariant in registry
+  order with "id", "binding", "note", "status" ("bound" when a scanned repo
+  cites it in a test, otherwise "unbound") and its "citations" ("repo",
+  "path", "test"); it is empty in project mode. "notes" lists tests that
+  cite an instrument- or document-bound ID: listed, binding nothing. --json
+  cannot be combined with --list or --explain.
 
 What --bindings does, and what it does not:
   Given one or more implementation repositories (local paths), it scans
@@ -82,6 +98,7 @@ Software and the specification it verifies: AGPL-3.0-only.
 import argparse
 import glob
 import io
+import json
 import os
 import re
 import sys
@@ -656,6 +673,41 @@ def print_delegation(bound=None, info=None):
     print()
 
 
+def _check_entry(group, result, required=True):
+    check_id, _, name = result.name.partition(" ")
+    return {"group": group, "id": check_id, "name": name, "passed": result.ok,
+            "detail": result.detail, "required": required}
+
+
+def _citation_entry(c):
+    return {"repo": c.repo, "path": c.path, "test": c.test}
+
+
+def json_report(mode, target, checks, delegated, notes, ok, error=None):
+    """The --json report: the same checks, delegation and outcome the text
+    report prints, keyed for CI consumers instead of laid out for reading."""
+    report = {"format": 1, "mode": mode, "target": target,
+              "result": "error" if error else ("pass" if ok else "fail"),
+              "checks": checks, "delegated": delegated, "notes": notes}
+    if error:
+        report["error"] = error
+    return report
+
+
+def delegation_entries(bound=None):
+    """Delegated invariants in registry order, marked bound when a scanned
+    repo cites them in a test. Bound means test present, not executed here."""
+    entries = []
+    for inv in REGISTRY:
+        if inv.binding == "document":
+            continue
+        cites = (bound or {}).get(inv.id, [])
+        entries.append({"id": inv.id, "binding": inv.binding, "note": inv.note,
+                        "status": "bound" if cites else "unbound",
+                        "citations": [_citation_entry(c) for c in cites]})
+    return entries
+
+
 def main():
     here = os.path.dirname(os.path.abspath(__file__))
     ap = argparse.ArgumentParser(description="JFA conformance suite")
@@ -670,7 +722,11 @@ def main():
     ap.add_argument("--bindings", nargs="+", metavar="REPO",
                     help="implementation repo path(s) to scan for TestInvariant_<ID> "
                          "tests; reports which delegated invariants they bind")
+    ap.add_argument("--json", action="store_true",
+                    help="print the check run as one JSON object instead of text")
     args = ap.parse_args()
+    if args.json and (args.list or args.explain is not None):
+        ap.error("--json reports a check run; it cannot be combined with --list or --explain")
 
     if args.explain is not None:
         inv = next((entry for entry in REGISTRY if entry.id == args.explain), None)
@@ -697,20 +753,30 @@ def main():
         return 0
 
     all_ok = True
+    mode, target = ("project", args.project) if args.project else ("document", args.doc)
+
+    def error(message):
+        if args.json:
+            print(json.dumps(json_report(mode, target, [], [], [], False, message), indent=2))
+        else:
+            print(message)
+        return 1
 
     if args.project and args.bindings:
-        print("--bindings reports against the document; run it without --project")
-        return 1
+        return error("--bindings reports against the document; run it without --project")
 
     if args.project:
         results = check_project(args.project)
-        print_results("PROJECT CHECKS: %s" % args.project, results)
         # P5 is warning-level; it reports but does not fail the run.
         all_ok = all(r.ok for r in results if not r.name.startswith("P5"))
+        if args.json:
+            checks = [_check_entry("project", r, not r.name.startswith("P5")) for r in results]
+            print(json.dumps(json_report(mode, target, checks, [], [], all_ok), indent=2))
+            return 0 if all_ok else 1
+        print_results("PROJECT CHECKS: %s" % args.project, results)
     else:
         if not os.path.isfile(args.doc):
-            print("document not found: %s" % args.doc)
-            return 1
+            return error("document not found: %s" % args.doc)
         doc = io.open(args.doc, encoding="utf-8").read()
         sections = parse_document(doc)
         by_key = key_sections(sections)
@@ -725,8 +791,19 @@ def main():
             check_history(args.doc),
             check_own_open_questions(args.doc),
         ]
-        print_results("DOCUMENT CHECKS: %s" % os.path.basename(args.doc), results)
         all_ok = all(r.ok for r in results)
+        if args.json:
+            checks = [_check_entry("document", r) for r in results]
+            bound, notes = None, []
+            if args.bindings:
+                b_results, bound, info = check_bindings(args.bindings)
+                checks += [_check_entry("bindings", r) for r in b_results]
+                all_ok = all_ok and all(r.ok for r in b_results)
+                notes = [dict(_citation_entry(c), invariant=c.inv_id) for c in info]
+            print(json.dumps(json_report(mode, target, checks, delegation_entries(bound),
+                                         notes, all_ok), indent=2))
+            return 0 if all_ok else 1
+        print_results("DOCUMENT CHECKS: %s" % os.path.basename(args.doc), results)
         if args.bindings:
             b_results, bound, info = check_bindings(args.bindings)
             print_results("BINDINGS CHECKS", b_results)
