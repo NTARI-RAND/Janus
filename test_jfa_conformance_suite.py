@@ -190,5 +190,76 @@ class LicensingTests(unittest.TestCase):
         self.assertEqual(result.detail, "AGPL-3.0-only not stated")
 
 
+class CommentedOutBindingTests(unittest.TestCase):
+    """A test inside a comment does not run, so it must not bind an invariant."""
+
+    @classmethod
+    def setUpClass(cls):
+        spec = spec_from_file_location("jfa_conformance", SUITE)
+        cls.suite = module_from_spec(spec)
+        spec.loader.exec_module(cls.suite)
+
+    def scan(self, name, source):
+        with TemporaryDirectory() as directory:
+            Path(directory, name).write_text(source, encoding="utf-8")
+            citations, unknown = self.suite.scan_bindings(directory)
+        return [c.test for c in citations], [c.test for c in unknown]
+
+    def test_javascript_line_and_block_comments(self):
+        active = "test('TestInvariant_L1_Active', () => {});\n"
+        for commented in (
+            "// test('TestInvariant_L2_Commented', () => {});\n",
+            "  /* it('TestInvariant_L2_Commented', () => {}); */\n",
+            "/*\n describe('TestInvariant_L2_Commented', () => {\n });\n*/\n",
+            "/**\n * test('TestInvariant_L2_Commented', () => {});\n */\n",
+        ):
+            for source in (commented + active, active + commented):
+                with self.subTest(source=source):
+                    self.assertEqual(self.scan("chain.test.js", source),
+                                     (["TestInvariant_L1_Active"], []))
+
+    def test_go_block_comments(self):
+        source = (
+            "package record\n\n"
+            "/*\nfunc TestInvariant_L2_Commented(t *testing.T) {}\n*/\n"
+            "func TestInvariant_L1_Active(t *testing.T) {}\n"
+            "// func TestInvariant_L3_Commented(t *testing.T) {}\n"
+        )
+        self.assertEqual(self.scan("chain_test.go", source),
+                         (["TestInvariant_L1_Active"], []))
+
+    def test_commented_unregistered_id_is_not_reported(self):
+        source = "// test('TestInvariant_NOPE_Old', () => {});\ntest('TestInvariant_L1_A', () => {});\n"
+        self.assertEqual(self.scan("x.spec.ts", source), (["TestInvariant_L1_A"], []))
+
+    def test_comment_markers_inside_strings_are_not_comments(self):
+        js = (
+            "const url = 'https://example.org/*';\n"
+            "test('TestInvariant_L1_AfterString', () => {});\n"
+            "const glob = `src/**/x`; const end = '*/';\n"
+            "it(\"TestInvariant_L3_AfterTemplate\", () => {});\n"
+        )
+        self.assertEqual(self.scan("strings.test.js", js),
+                         (["TestInvariant_L1_AfterString",
+                           "TestInvariant_L3_AfterTemplate"], []))
+        go = (
+            "package x\n\nvar raw = `C:\\dir\\` + \"/*\"\nvar r = '\"'\n"
+            "func TestInvariant_L1_AfterRaw(t *testing.T) {}\n"
+        )
+        self.assertEqual(self.scan("strings_test.go", go),
+                         (["TestInvariant_L1_AfterRaw"], []))
+
+    def test_cli_reports_commented_test_as_unbound(self):
+        with TemporaryDirectory() as directory:
+            Path(directory, "witness.test.js").write_text(
+                "// test('TestInvariant_REC_public_chain_Old', () => {});\n", encoding="utf-8")
+            result = subprocess.run([sys.executable, str(SUITE), "--bindings", directory],
+                                    capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stdout)
+        self.assertIn("0 TestInvariant_ tests found", result.stdout)
+        self.assertNotIn("[BOUND:implementation] REC-public-chain", result.stdout)
+        self.assertRegex(result.stdout, r"(?m)^\[DELEGATED:implementation\] REC-public-chain ")
+
+
 if __name__ == "__main__":
     unittest.main()

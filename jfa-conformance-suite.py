@@ -70,8 +70,9 @@ What --bindings does, and what it does not:
   tooling (§9.14(c)). Recognized test files: Go *_test.go
   ("func TestInvariant_..."), and JavaScript/TypeScript *.test.* and
   *.spec.* ("test(" / "it(" / "describe(" with a "TestInvariant_..."
-  title). Standard library only; offline; no toolchain for the scanned
-  language is needed.
+  title). Tests inside // or /* */ comments are ignored: they do not run,
+  so they bind nothing. Standard library only; offline; no toolchain for
+  the scanned language is needed.
 
 Exit code 0 when every executed check passes or a registry query succeeds.
 Exit code 1 when a check fails or an invariant ID is unknown.
@@ -526,6 +527,44 @@ def _is_test_file(name):
     return None
 
 
+def strip_comments(text, go=False):
+    """Blank out // and /* */ comments so a commented-out test cites nothing.
+
+    String literals are kept, since a JavaScript test title is one, and
+    comment markers inside them are not comments. Line breaks inside a block
+    comment are kept, so Go declarations still start their own lines. In Go
+    (go=True) a backquoted string is raw: a backslash does not escape. The
+    scanner does not recognize JavaScript regular-expression literals; a
+    comment marker inside one can hide a test written later on that line or,
+    for "/*", up to the next "*/". That can only leave a test unbound, never
+    bind one that does not run."""
+    out, i, n = [], 0, len(text)
+    while i < n:
+        c = text[i]
+        if text.startswith("//", i):
+            end = text.find("\n", i)
+            i = n if end < 0 else end
+        elif text.startswith("/*", i):
+            end = text.find("*/", i + 2)
+            end = n if end < 0 else end + 2
+            out.append("\n" * text.count("\n", i, end))
+            i = end
+        elif c in "'\"`":
+            j = i + 1
+            while j < n and text[j] != c:
+                if text[j] == "\\" and not (go and c == "`"):
+                    j += 1
+                elif text[j] == "\n" and c != "`":
+                    break  # unterminated: neither language continues it
+                j += 1
+            out.append(text[i:j + 1])
+            i = j + 1
+        else:
+            out.append(c)
+            i += 1
+    return "".join(out)
+
+
 def resolve_test_id(test_name):
     """Map TestInvariant_<ID>_<Name> to a registered ID by the longest
     registered ID (with "-" written "_") that the name starts with and that
@@ -555,6 +594,7 @@ def scan_bindings(repo):
             path = os.path.join(root, name)
             rel = os.path.relpath(path, repo).replace(os.sep, "/")
             text = io.open(path, encoding="utf-8", errors="replace").read()
+            text = strip_comments(text, go=pattern is GO_TEST)
             for test in pattern.findall(text):
                 inv_id = resolve_test_id(test)
                 if inv_id is None:
