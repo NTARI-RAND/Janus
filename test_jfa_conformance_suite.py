@@ -1,7 +1,9 @@
 """Test invariant lookup and document anchor checks."""
 
 from importlib.util import module_from_spec, spec_from_file_location
+import json
 from pathlib import Path
+import re
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
@@ -130,6 +132,139 @@ class InvariantLookupTests(unittest.TestCase):
         self.assertEqual(result.returncode, 2)
         self.assertEqual(result.stdout, "")
         self.assertIn("not allowed with argument --list", result.stderr)
+
+
+CHECK_LINE = re.compile(r"^\[(PASS|FAIL)\] (\S+) ")
+DELEGATED_LINE = re.compile(r"^\[(BOUND|DELEGATED):(\w+)\] +(\S+) ")
+
+
+class JsonReportTests(unittest.TestCase):
+    """--json reports the same checks, outcomes and bindings as the text report."""
+
+    def run_both(self, *args):
+        text = subprocess.run([sys.executable, str(SUITE), *args],
+                              capture_output=True, text=True)
+        machine = subprocess.run([sys.executable, str(SUITE), "--json", *args],
+                                 capture_output=True, text=True)
+        self.assertEqual(machine.returncode, text.returncode, machine.stderr)
+        return text, machine, json.loads(machine.stdout)
+
+    def assert_same_checks(self, text, report):
+        expected = [(m.group(2), m.group(1) == "PASS")
+                    for m in map(CHECK_LINE.match, text.stdout.splitlines()) if m]
+        self.assertEqual([(c["id"], c["passed"]) for c in report["checks"]], expected)
+
+    def assert_same_delegation(self, text, report):
+        expected = [(m.group(3), m.group(2), m.group(1) == "BOUND")
+                    for m in map(DELEGATED_LINE.match, text.stdout.splitlines()) if m]
+        self.assertEqual(
+            [(i["id"], i["binding"], i["status"] == "bound") for i in report["delegated"]],
+            expected,
+        )
+
+    def test_passing_document(self):
+        text, machine, report = self.run_both()
+        self.assertEqual(machine.returncode, 0)
+        self.assertEqual(report["format"], 1)
+        self.assertEqual(report["mode"], "document")
+        self.assertEqual(report["result"], "pass")
+        self.assertEqual([c["id"] for c in report["checks"]],
+                         ["D%d" % n for n in range(1, 10)])
+        self.assertTrue(all(c["group"] == "document" and c["required"]
+                            for c in report["checks"]))
+        self.assert_same_checks(text, report)
+        self.assert_same_delegation(text, report)
+        self.assertTrue(all(i["status"] == "unbound" and i["citations"] == []
+                            for i in report["delegated"]))
+        self.assertEqual(report["notes"], [])
+
+    def test_failing_document(self):
+        document = SUITE.with_name("janus-facing-architecture.md").read_text(encoding="utf-8")
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / "janus-facing-architecture.md"
+            path.write_text(document.replace("AGPL-3.0-only", "AGPL-3.0-or-later"),
+                            encoding="utf-8")
+            text, machine, report = self.run_both("--doc", str(path))
+        self.assertEqual(machine.returncode, 1)
+        self.assertEqual(report["result"], "fail")
+        self.assertEqual(report["target"], str(path))
+        self.assert_same_checks(text, report)
+        licensing = next(c for c in report["checks"] if c["id"] == "D5")
+        self.assertFalse(licensing["passed"])
+        self.assertEqual(licensing["detail"], "AGPL-3.0-only not stated")
+        self.assertEqual(licensing["name"], "licensing stated (AGPL-3.0-only; no CC BY-SA)")
+
+    def test_bindings_scan(self):
+        with TemporaryDirectory() as directory:
+            repo = Path(directory) / "impl"
+            (repo / "record").mkdir(parents=True)
+            (repo / "record" / "chain_test.go").write_text(
+                "package record\n\nimport \"testing\"\n\n"
+                "func TestInvariant_REC_public_chain_SharedHead(t *testing.T) {}\n"
+                "func TestInvariant_L10_SwitchGate(t *testing.T) {}\n",
+                encoding="utf-8",
+            )
+            text, machine, report = self.run_both("--bindings", str(repo))
+        self.assertEqual(machine.returncode, 0, machine.stdout)
+        self.assert_same_checks(text, report)
+        self.assert_same_delegation(text, report)
+        self.assertEqual([c["id"] for c in report["checks"] if c["group"] == "bindings"],
+                         ["B1", "B2"])
+        bound = next(i for i in report["delegated"] if i["id"] == "REC-public-chain")
+        self.assertEqual(bound["status"], "bound")
+        self.assertEqual(bound["citations"], [{
+            "repo": "impl", "path": "record/chain_test.go",
+            "test": "TestInvariant_REC_public_chain_SharedHead",
+        }])
+        self.assertEqual(report["notes"], [{
+            "repo": "impl", "path": "record/chain_test.go",
+            "test": "TestInvariant_L10_SwitchGate", "invariant": "L10",
+        }])
+        self.assertIn("record/chain_test.go TestInvariant_REC_public_chain_SharedHead",
+                      text.stdout)
+
+    def test_unregistered_citation_fails_the_scan(self):
+        with TemporaryDirectory() as directory:
+            repo = Path(directory)
+            (repo / "x_test.go").write_text(
+                "func TestInvariant_NOPE_Thing(t *testing.T) {}\n", encoding="utf-8")
+            text, machine, report = self.run_both("--bindings", str(repo))
+        self.assertEqual(machine.returncode, 1)
+        self.assert_same_checks(text, report)
+        unknown = next(c for c in report["checks"] if c["id"] == "B2")
+        self.assertFalse(unknown["passed"])
+        self.assertIn("TestInvariant_NOPE_Thing (x_test.go)", unknown["detail"])
+
+    def test_project_warning_does_not_fail_the_run(self):
+        with TemporaryDirectory() as directory:
+            Path(directory, "OPEN-QUESTIONS.md").write_text(
+                "## 1. A question\n\n**Status:** open\n**Inherits:** L1\n", encoding="utf-8")
+            text, machine, report = self.run_both("--project", directory)
+        self.assertEqual(machine.returncode, 0, machine.stdout)
+        self.assertEqual(report["mode"], "project")
+        self.assert_same_checks(text, report)
+        warning = report["checks"][-1]
+        self.assertEqual((warning["id"], warning["passed"], warning["required"]),
+                         ("P5", False, False))
+        self.assertEqual(report["delegated"], [])
+
+    def test_errors_are_reported_as_json(self):
+        with TemporaryDirectory() as directory:
+            missing = str(Path(directory) / "missing.md")
+            _, machine, report = self.run_both("--doc", missing)
+        self.assertEqual(machine.returncode, 1)
+        self.assertEqual(report["result"], "error")
+        self.assertIn(missing, report["error"])
+        self.assertEqual(report["checks"], [])
+
+    def test_registry_views_reject_json(self):
+        for args in (["--list"], ["--explain", "L1"]):
+            with self.subTest(args=args):
+                result = subprocess.run([sys.executable, str(SUITE), "--json", *args],
+                                        capture_output=True, text=True)
+                self.assertEqual(result.returncode, 2)
+                self.assertEqual(result.stdout, "")
+                self.assertIn("--json", result.stderr)
 
 
 class ParseDocumentTests(unittest.TestCase):
