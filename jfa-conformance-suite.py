@@ -534,10 +534,10 @@ def strip_comments(text, go=False):
     comment markers inside them are not comments. Line breaks inside a block
     comment are kept, so Go declarations still start their own lines. In Go
     (go=True) a backquoted string is raw: a backslash does not escape. The
-    scanner does not recognize JavaScript regular-expression literals; a
-    comment marker inside one can hide a test written later on that line or,
-    for "/*", up to the next "*/". That can only leave a test unbound, never
-    bind one that does not run."""
+    scanner does not recognize JavaScript regular-expression literals. A
+    comment marker inside one can hide a later test, and a quote inside one
+    can keep a comment that follows, so a commented-out test there still
+    counts."""
     out, i, n = [], 0, len(text)
     while i < n:
         c = text[i]

@@ -249,6 +249,20 @@ class CommentedOutBindingTests(unittest.TestCase):
         self.assertEqual(self.scan("strings_test.go", go),
                          (["TestInvariant_L1_AfterRaw"], []))
 
+    def test_go_raw_string_ending_in_backslash_does_not_hide_a_comment(self):
+        source = (
+            "package x\n\nvar raw = `C:\\dir\\`\n"
+            "/*\nfunc TestInvariant_L1_Dead(t *testing.T) {}\n*/\n"
+        )
+        self.assertEqual(self.scan("raw_test.go", source), ([], []))
+
+    def test_unterminated_quote_ends_at_the_line_break(self):
+        source = (
+            "const page = <p>Don't</p>;\n"
+            "// test('TestInvariant_L1_Dead', () => {});\n"
+        )
+        self.assertEqual(self.scan("page.test.jsx", source), ([], []))
+
     def test_cli_reports_commented_test_as_unbound(self):
         with TemporaryDirectory() as directory:
             Path(directory, "witness.test.js").write_text(
